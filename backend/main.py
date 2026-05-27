@@ -53,7 +53,7 @@ async def analyze_resume(file: UploadFile = File(...), job_description: str = Fo
       "improvement_suggestions": "Advice."
     }}
     """ 
-    print("prompt", prompt)
+    print("prompt1", prompt)
     
     model = genai.GenerativeModel("gemini-2.5-flash")
     response = model.generate_content(prompt)
