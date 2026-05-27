@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <style>
+        :root {
+            --bg: #111111;
+            --card-bg: #ffffff;
+            --text: #000000;
+            --accent: #ff3e3e;
+            --border: #000000;
+        }
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            background: var(--bg); 
+            color: #ffffff; 
+            margin: 0; 
+            padding: 2rem; 
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: var(--card-bg); 
+            color: var(--text);
+            padding: 2.5rem; 
+            border: 4px solid var(--border);
+            box-shadow: 10px 10px 0px #000000;
+            border-radius: 0px; 
+        }
+        h1 { 
+            margin-top: 0; 
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            border-bottom: 4px solid var(--border);
+            padding-bottom: 1rem;
+        }
+        .form-group { margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+        label { font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        textarea { 
+            height: 120px; 
+            padding: 0.75rem; 
+            border: 3px solid var(--border); 
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        input[type="file"] { 
+            padding: 0.5rem 0; 
+            font-weight: bold;
+        }
+        button { 
+            background: var(--accent); 
+            color: white; 
+            border: 3px solid var(--border); 
+            padding: 1rem 2rem; 
+            font-size: 1.2rem; 
+            cursor: pointer; 
+            font-weight: 900; 
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px #000000;
+            transition: transform 0.1s;
+        }
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+        .results { 
+            margin-top: 2.5rem; 
+            display: none; 
+            border-top: 4px dashed var(--border); 
+            padding-top: 2rem; 
+        }
+        .score-box {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 3rem;
+            font-weight: 900;
+            border: 3px solid var(--border);
+            box-shadow: 4px 4px 0px #000000;
+            margin-bottom: 1.5rem;
+        }
+        .tag { 
+            display: inline-block; 
+            background: #e0e7ff; 
+            color: #000000; 
+            padding: 0.4rem 1rem; 
+            border: 2px solid var(--border);
+            font-size: 0.9rem; 
+            margin: 0.3rem; 
+            font-weight: 700; 
+        }
+        .tag.missing { background: #fee2e2; color: #000000; border: 2px solid #ef4444; }
+        .loading { 
+            display: none; 
+            font-weight: bold; 
+            color: var(--accent); 
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Matcher</h1>
+    
+    <div class="form-group">
+        <label for="resume">Upload Resume (PDF)</label>
+        <input type="file" id="resume" accept=".pdf">
+    </div>
+
+    <div class="form-group">
+        <label for="job_desc">Target Job Description</label>
+        <textarea id="job_desc" placeholder="Paste the complete job description details here..."></textarea>
+    </div>
+
+    <button id="submitBtn" onclick="analyzeResume()">Analyze Match</button>
+    <div id="loading" class="loading">Processing document layout & pulling AI metrics...</div>
+
+    <div id="results" class="results">
+        <h2>Analysis Breakdown</h2>
+        <div>
+            <label>ATS Match Score</label><br>
+            <div id="atsScore" class="score-box">0%</div>
+        </div>
+        
+        <label>Extracted Skills</label>
+        <div id="extractedSkills" style="margin-bottom: 1.5rem;"></div>
+
+        <label>Missing Key Skills</label>
+        <div id="missingSkills" style="margin-bottom: 1.5rem;"></div>
+
+        <label>Potential Job Roles</label>
+        <div id="matchedRoles" style="margin-bottom: 1.5rem;"></div>
+
+        <label>Improvement Suggestions</label>
+        <p id="suggestions" style="line-height: 1.6; font-weight: 500; background: #f3f4f6; padding: 1rem; border: 2px solid var(--border);"></p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
